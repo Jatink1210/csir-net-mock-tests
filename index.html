@@ -248,7 +248,7 @@ input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12p
 </form>
 <div class="facts">
 <h2>Exam pattern used in these mocks</h2>
-<p style="margin:0">Single paper, 3 hours, 200 marks. Six full papers of 145 questions each, written to the current Life Sciences scheme, plus quick study notes for all 13 units.</p>
+<p style="margin:0">Single paper, 3 hours, 200 marks. Six full papers of 145 questions each, balanced to the unit counts of past papers and the 2026 Life Sciences and Biotechnology syllabus, plus quick study notes for all 14 units.</p>
 <table><thead><tr><th>Part</th><th>Questions</th><th>Attempt</th><th>Marks each</th><th>Wrong answer</th></tr></thead>
 <tbody><tr><td>A</td><td>20</td><td>15</td><td>2</td><td>−0.5</td></tr><tr><td>B</td><td>50</td><td>35</td><td>2</td><td>−0.5</td></tr><tr><td>C</td><td>75</td><td>25</td><td>4</td><td>−1</td></tr></tbody></table>
 </div>
@@ -258,7 +258,7 @@ input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12p
 <div class="top"><h2 style="margin:0" id="welcome">Welcome</h2><button class="btn" id="logout">Sign out</button></div>
 <p class="note">What would you like to do?</p>
 <div class="choices">
-<button class="choice" id="gostudy"><span class="ch">Study</span><span class="cd">Quick revision notes for all 13 Life Sciences units, plus exam strategy and Part A shortcuts.</span><span class="go">Open the notes</span></button>
+<button class="choice" id="gostudy"><span class="ch">Study</span><span class="cd">Quick revision notes for all 14 units, plus exam strategy, Part A shortcuts and the past papers this is based on.</span><span class="go">Open the notes</span></button>
 <button class="choice" id="gotest"><span class="ch">Take a test</span><span class="cd">Six full mock papers of 145 questions each, timed and scored like the real exam, with hints.</span><span class="go">Choose a paper</span></button>
 </div>
 </div></section>
@@ -583,15 +583,18 @@ let curR = null;
 /* verdict from past official cut-offs (percent of 200 marks): [JRF, Assistant Professor, PhD only] */
 const CATS = [["UR","General (UR)"],["EWS","EWS"],["OBC","OBC-NCL"],["SC","SC"],["ST","ST"],["PwD","PwD"]];
 const CUTS = [
- {n:"June 2025", ok:true, src:"CSIR-HRDG cut-off notice", c:{UR:[51.5,46.35,38.25],EWS:[44,39.6,33],OBC:[43.75,39.375,33],SC:[37.25,33.525,27.5],ST:[35.75,32.175,25.75],PwD:[25,25,25]}},
- {n:"Dec 2025", ok:true, src:"CSIR-HRDG cut-off notice", c:{UR:[54,48.6,39],EWS:[44,39.6,33],OBC:[44.25,39.825,33],SC:[36,32.4,25],ST:[34.25,30.825,25],PwD:[25,25,25]}},
- {n:"June 2026", ok:false, src:"news report, not yet confirmed from an official notice", c:{UR:[66.5,59.85,50.25],EWS:[59.25,53.325,40.5],OBC:[58,52.2,42],SC:[49.5,44.55,36.5],ST:[44.75,40.275,33],PwD:[30.75,27.675,25]}}
+ {n:"Dec 2018", ok:true, c:{UR:[59.25,53.33,null],OBC:[50.5,45.45,null],SC:[42.75,38.48,null],ST:[37.75,33.98,null],PwD:[26,25,null]}},
+ {n:"June 2019", ok:true, c:{UR:[52.5,47.25,null],EWS:[33.75,33,null],OBC:[43.75,39.38,null],SC:[35.25,31.73,null],ST:[31.75,28.58,null],PwD:[25,25,null]}},
+ {n:"Dec 2019", ok:true, c:{UR:[54.5,49.05,null],EWS:[46.75,42.08,null],OBC:[45.25,40.73,null],SC:[38.25,34.43,null],ST:[33.25,29.93,null],PwD:[25,25,null]}},
+ {n:"June 2025", ok:true, c:{UR:[51.5,46.35,38.25],EWS:[44,39.6,33],OBC:[43.75,39.375,33],SC:[37.25,33.525,27.5],ST:[35.75,32.175,25.75],PwD:[25,25,25]}},
+ {n:"Dec 2025", ok:true, c:{UR:[54,48.6,39],EWS:[44,39.6,33],OBC:[44.25,39.825,33],SC:[36,32.4,25],ST:[34.25,30.825,25],PwD:[25,25,25]}},
+ {n:"June 2026", ok:false, c:{UR:[66.5,59.85,50.25],EWS:[59.25,53.325,40.5],OBC:[58,52.2,42],SC:[49.5,44.55,36.5],ST:[44.75,40.275,33],PwD:[30.75,27.675,25]}}
 ];
 const LV = ["JRF","Assistant Professor","PhD-only"];
 const LVLONG = ["JRF (this also covers Assistant Professor and PhD admission)","Assistant Professor and PhD admission","PhD admission only"];
 function judge(total, cat, withNew){
   const ss = CUTS.filter(x => x.ok || withNew), pct = total / 2;
-  const rows = LV.map((_,k) => { const v = ss.map(x => x.c[cat][k]); const lo = Math.min(...v), hi = Math.max(...v);
+  const rows = LV.map((_,k) => { const v = ss.map(x => x.c[cat] && x.c[cat][k]).filter(x => x != null); const lo = Math.min(...v), hi = Math.max(...v);
     return {lo, hi, st: pct >= hi ? 2 : pct >= lo ? 1 : 0}; });
   const safe = rows.findIndex(r => r.st === 2), maybe = rows.findIndex(r => r.st >= 1);
   let cls, head;
@@ -616,7 +619,7 @@ function drawVerdict(){
   $("verdict").innerHTML = `<div class="vh"><h3>Where this score stands</h3><label>Category <select id="vcat" aria-label="Reservation category">${CATS.map(c => `<option value="${c[0]}"${c[0]===cat?" selected":""}>${c[1]}</option>`).join("")}</select></label></div>`
     + `<div class="vbox ${J.cls}"><b>${esc(J.head)}</b><br>Your score is ${r.total} / 200, which is ${f(J.pct)}%. Estimated result: ${esc(J.safe >= 0 ? LVLONG[J.safe] : J.maybe >= 0 ? "borderline, depends on the session" : "not qualifying")}.${hintTxt}${need}</div>`
     + `<div class="scroll"><table class="vtab"><thead><tr><th>Level</th><th>Past cut-off, marks out of 200</th><th>Past cut-off, %</th><th>Your score</th></tr></thead><tbody>${lines}</tbody></table></div>`
-    + `<p class="vnote"><b>Estimate only.</b> This compares your raw score with the lowest and highest Life Sciences cut-offs of these sessions for your category: ${J.ss.map(x => esc(x.n) + (x.ok ? " (official CSIR-HRDG notice)" : " (news report, not yet confirmed officially)")).join(", ")}. "Clears" means at or above every one of them, and "Borderline" means above some but not all. NTA's real normalisation and each session's cut-off can't be reproduced, and a mock's difficulty differs from the real paper, so no mock score can guarantee JRF. Sessions before 2025 published Life Sciences cut-offs as percentiles, which can't be compared with marks, so they aren't used. Assistant Professor eligibility also needs a postgraduate degree.</p>`
+    + `<p class="vnote"><b>Estimate only.</b> This compares your raw score with the lowest and highest Life Sciences cut-offs of these sessions for your category: ${J.ss.map(x => esc(x.n) + (x.ok ? "" : " (news report, not yet confirmed officially)")).join(", ")}. All except June 2026 come from official CSIR-HRDG cut-off notices; 2018 and 2019 had no separate PhD-only level, and Dec 2018 had no EWS category. "Clears" means at or above every one of them, and "Borderline" means above some but not all. NTA's real normalisation and each session's cut-off can't be reproduced, and a mock's difficulty differs from the real paper, so no mock score can guarantee JRF. Sessions from June 2020 to Dec 2024 published Life Sciences cut-offs as percentiles, which can't be compared with marks, so they aren't used. See Based on in the study notes for details. Assistant Professor eligibility also needs a postgraduate degree.</p>`
     + `<label class="vchk"><input type="checkbox" id="vnew"${withNew?" checked":""}> Include June 2026 (reported cut-offs are higher, not yet confirmed officially)</label>`;
   $("vcat").onchange = e => { S.set("csirmock.cat", e.target.value); drawVerdict(); };
   $("vnew").onchange = e => { S.set("csirmock.cutnew", e.target.checked); drawVerdict(); };
