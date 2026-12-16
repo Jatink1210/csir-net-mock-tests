@@ -157,6 +157,25 @@ input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12p
 .vnote{font-size:13.5px;color:var(--mute);margin:10px 0 0}
 .vchk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
 .vchk input{width:20px;height:20px}
+.ana{padding:18px;margin-top:20px}
+.ana h3{margin:0 0 6px;font-size:19px;color:var(--brandtx)}
+.ana h4{margin:18px 0 6px;font-size:16px}
+.ana ul{margin:6px 0;padding-left:20px}.ana li{margin:4px 0}
+.utab{width:100%;border-collapse:collapse;font-size:14px}
+.utab th,.utab td{border:1px solid var(--line);padding:7px;text-align:center}
+.utab td:first-child,.utab th:first-child{text-align:left}
+.ubar{display:inline-block;width:64px;height:10px;background:var(--grey);border-radius:5px;overflow:hidden;vertical-align:middle;margin-right:6px}
+.ubar i{display:block;height:100%}
+.weak{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:8px}
+.weak>div{padding:14px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:4px;background:var(--soft)}
+.weak .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.linkbtn{background:none;border:0;padding:2px 0;color:var(--brandtx);text-decoration:underline;font:inherit;cursor:pointer;text-align:left;min-height:32px}
+.trend{display:flex;align-items:flex-end;gap:8px;height:150px;padding:22px 4px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.trend div{flex:none;width:30px;background:var(--brand);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.trend span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11.5px;white-space:nowrap}
+.tlab{display:flex;gap:8px;padding:2px 4px;font-size:11px;color:var(--mute);overflow-x:auto}.tlab span{flex:none;width:30px;text-align:center}
+.stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0}
+.stats3>div{padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--pane)}.stats3 b{display:block;font-size:26px;color:var(--brandtx)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px;align-items:center}
 .filters select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:3px;background:var(--pane);font-size:16px}
 .rv{padding:16px;margin-bottom:12px}
@@ -260,6 +279,7 @@ input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12p
 <div class="choices">
 <button class="choice" id="gostudy"><span class="ch">Study</span><span class="cd">Quick revision notes for all 14 units, plus exam strategy, Part A shortcuts and the past papers this is based on.</span><span class="go">Open the notes</span></button>
 <button class="choice" id="gotest"><span class="ch">Take a test</span><span class="cd">Six full mock papers of 145 questions each, timed and scored like the real exam, with hints.</span><span class="go">Choose a paper</span></button>
+<button class="choice" id="goprog"><span class="ch">My progress</span><span class="cd">Every paper you have finished, your scores over time, your weak units and what to revise next.</span><span class="go">See my progress</span></button>
 </div>
 </div></section>
 
@@ -274,6 +294,11 @@ input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12p
 <p class="note">Choose a paper. Your progress is saved in this browser, so you can close the page and resume later.</p>
 <div class="papers" id="papers"></div>
 <div class="hist" id="hist"></div>
+</div></section>
+
+<section id="progress" hidden><div class="wrap">
+<div class="top"><h2 style="margin:0">My progress</h2><button class="btn" id="pback">Back</button></div>
+<div id="prog"></div>
 </div></section>
 
 <section id="instr" hidden><div class="wrap"><div class="card">
@@ -342,6 +367,7 @@ input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12p
 <div class="card parts"><div id="rbars"></div><table class="rtab" id="rtab"></table></div>
 </div>
 <div class="card verdict" id="verdict" aria-live="polite"></div>
+<div class="card ana" id="ana"></div>
 <div class="filters"><b>Answer review</b>
 <select id="fpart" aria-label="Part"><option value="">All parts</option><option>A</option><option>B</option><option>C</option></select>
 <select id="fkind" aria-label="Show"><option value="">All questions</option><option value="c">Correct</option><option value="w">Wrong</option><option value="u">Not answered</option><option value="h">Hint opened</option></select>
@@ -356,7 +382,7 @@ input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12p
 <script src="photo.enc.js"></script>
 <script>
 {
-const USERS = [{"u": "jayita_das", "name": "Jayita Das", "first": "Jayita", "s": "zeH7uYAuLdmPChhqJ8rl4A==", "h": "ivMIAS/SSwVu5uyHdDp53inhSuRq4qj7cZDIMgl+EXA=", "photo": true}, {"u": "aspirant_01", "name": "Aspirant 1", "first": "Aspirant 1", "s": "iQNW0DEebGpO4GphNQ25KA==", "h": "0kRLL1KZILUDW5IIb4tJMgiVCFRHauNIdEe85WypI/U=", "photo": false}, {"u": "aspirant_02", "name": "Aspirant 2", "first": "Aspirant 2", "s": "FNdp2ZcwwoMMClMpPTQd/A==", "h": "A8pykoxATNSMq6AYLD4dtIiqsKZhr2S6ute2TVK47Ys=", "photo": false}], ITER = 150000;
+const USERS = [{"u": "jayita_das", "name": "Jayita Das", "first": "Jayita", "s": "zeH7uYAuLdmPChhqJ8rl4A==", "h": "ivMIAS/SSwVu5uyHdDp53inhSuRq4qj7cZDIMgl+EXA=", "photo": true}, {"u": "manjeet_singh", "name": "Manjeet Singh", "first": "Manjeet", "s": "iQNW0DEebGpO4GphNQ25KA==", "h": "0kRLL1KZILUDW5IIb4tJMgiVCFRHauNIdEe85WypI/U=", "photo": false}, {"u": "vicky", "name": "Vicky", "first": "Vicky", "s": "FNdp2ZcwwoMMClMpPTQd/A==", "h": "A8pykoxATNSMq6AYLD4dtIiqsKZhr2S6ute2TVK47Ys=", "photo": false}], ITER = 150000;
 const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 60"><rect width="66" height="60" fill="#dfe4ea"/><circle cx="33" cy="22" r="11" fill="#9aa5b1"/><path d="M12 60c2-14 11-21 21-21s19 7 21 21z" fill="#9aa5b1"/></svg>');
 let CUR = null;
 const b64d = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
@@ -382,7 +408,7 @@ const ses = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},
 const PAPERS = window.PAPERS || [];
 let st = null, Qs = [], timer = null;
 
-function show(id){ for (const s of ["login","menu","study","home","instr","exam","result"]) $(s).hidden = s !== id; $("topbar").hidden = id === "exam"; window.scrollTo(0,0); }
+function show(id){ for (const s of ["login","menu","study","home","instr","exam","result","progress"]) $(s).hidden = s !== id; $("topbar").hidden = id === "exam"; window.scrollTo(0,0); }
 function fmtT(s){ s=Math.max(0,s|0); const h=s/3600|0, m=(s%3600)/60|0, x=s%60; return [h,m,x].map(v=>String(v).padStart(2,"0")).join(":"); }
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function modal(title, html, buttons){
@@ -418,17 +444,20 @@ const NOTES = window.NOTES || [];
 function menu(){ clearInterval(timer); timer = null; show("menu"); }
 $("gostudy").onclick = () => study(S.get("csirmock.unit", 0));
 $("gotest").onclick = home;
+$("goprog").onclick = progress;
+$("pback").onclick = menu;
 $("sback").onclick = menu;
 $("tback").onclick = menu;
-function study(u){
+function study(u, k){
   const i = Math.max(0, NOTES.findIndex(n => n.u === u)); const N = NOTES[i]; if (!N) return;
   S.set("csirmock.unit", N.u);
   $("unav").innerHTML = NOTES.map(n => `<button data-u="${n.u}" aria-current="${n.u===N.u}">${esc(n.t)}</button>`).join("");
-  $("ncont").innerHTML = `<h2>${esc(N.t)}</h2>` + N.s.map(s => `<h3>${esc(s.h)}</h3><ul>${s.i.map(x => `<li>${x}</li>`).join("")}</ul>`).join("")
+  $("ncont").innerHTML = `<h2>${esc(N.t)}</h2>` + N.s.map((s,j) => `<h3 id="ns${j}">${esc(s.h)}</h3><ul>${s.i.map(x => `<li>${x}</li>`).join("")}</ul>`).join("")
     + `<div class="npager">` + (i > 0 ? `<button class="btn" data-u="${NOTES[i-1].u}">Previous: ${esc(NOTES[i-1].t)}</button>` : `<span></span>`)
     + (i < NOTES.length-1 ? `<button class="btn pri" data-u="${NOTES[i+1].u}">Next: ${esc(NOTES[i+1].t)}</button>` : `<button class="btn pri" id="stotest">Take a test</button>`) + `</div>`;
   show("study");
   const cur = $("unav").querySelector('[aria-current="true"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({block:"nearest", inline:"nearest"});
+  if (k != null && $("ns" + k)) setTimeout(() => $("ns" + k).scrollIntoView({block:"start"}), 30);
 }
 for (const el of ["unav","ncont"]) $(el).addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -449,9 +478,10 @@ function home(){
   }).join("");
   const h = S.get("csirmock.hist", []);
   $("hist").innerHTML = h.length ? `<h2 style="font-size:20px">Your attempts</h2><p class="vnote" style="margin:0 0 8px">Estimate column uses category ${esc(CATS.find(c => c[0] === getCat())[1])}. You can change it on any result page. JRF, AP and PhD are estimates from past cut-offs, not a prediction.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Paper</th><th>Score</th><th>Part A</th><th>Part B</th><th>Part C</th><th>Hints</th><th>Estimate</th></tr></thead><tbody>`
-    + h.slice().reverse().map(x => `<tr><td>${esc(new Date(x.at).toLocaleString())}</td><td>${x.p+1}</td><td><b>${x.total}</b></td><td>${x.parts.A.marks}</td><td>${x.parts.B.marks}</td><td>${x.parts.C.marks}</td><td>${x.hints}</td><td>${esc(judge(x.total, getCat(), S.get("csirmock.cutnew", true)).short)}</td></tr>`).join("") + `</tbody></table></div>` : "";
+    + h.slice().reverse().map(x => `<tr><td>${esc(new Date(x.at).toLocaleString())}</td><td>${x.p+1}</td><td><b>${x.total}</b></td><td>${x.parts.A.marks}</td><td>${x.parts.B.marks}</td><td>${x.parts.C.marks}</td><td>${x.hints}</td><td>${esc(judge(x.total, getCat(), S.get("csirmock.cutnew", true)).short)}</td></tr>`).join("") + `</tbody></table></div><p><button class="btn pri" data-act="prog">See my progress and what to study</button></p>` : "";
   show("home");
 }
+$("hist").addEventListener("click", e => { if (e.target.closest("[data-act=prog]")) progress(); });
 $("papers").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const p = +b.dataset.p, act = b.dataset.act;
   if (act === "resume") return startExam(p, true);
@@ -559,8 +589,9 @@ function finish(auto){
     total += marks; hints += h;
   }
   const r = {p: st.p, at: Date.now(), total, parts, hints, auto, used: DUR - st.left, ans: st.ans, hint: st.hint};
+  const U = unitStats(r);
   S.set(lkey(st.p), r);
-  const hist = S.get("csirmock.hist", []); hist.push({p:r.p, at:r.at, total, parts, hints}); S.set("csirmock.hist", hist.slice(-50));
+  const hist = S.get("csirmock.hist", []); hist.push({p:r.p, at:r.at, total, parts, hints, used:r.used, units:packUnits(U), w:wrongList(U)}); S.set("csirmock.hist", hist.slice(-100));
   S.del(akey(st.p)); st = null;
   showResult(r);
 }
@@ -575,7 +606,7 @@ function showResult(r){
   $("rtab").innerHTML = `<thead><tr><th>Part</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Marks</th><th>Hints</th></tr></thead><tbody>`
     + PK.map(k => { const x = r.parts[k]; return `<tr><td>${k}</td><td>${x.att}</td><td>${x.cor}</td><td>${x.wr}</td><td><b>${x.marks}</b></td><td>${x.hints}</td></tr>`; }).join("") + `</tbody>`;
   $("fpart").value = ""; $("fkind").value = "";
-  curR = r; drawVerdict(); drawReview();
+  curR = r; drawVerdict(); drawAnalysis(r); drawReview();
   show("result");
 }
 let curR = null;
@@ -624,6 +655,171 @@ function drawVerdict(){
   $("vcat").onchange = e => { S.set("csirmock.cat", e.target.value); drawVerdict(); };
   $("vnew").onchange = e => { S.set("csirmock.cutnew", e.target.checked); drawVerdict(); };
 }
+/* analysis: per-unit scores, weak units, what to revise */
+const DU = u => ({11:9, 12:13, 13:14, 14:11, 15:12})[u] ?? u;
+function uname(u){ if (u === 0) return "Part A: general aptitude"; const n = NOTES.find(x => x.u === u); return n ? n.t.replace(/ \(.*\)$/, "") : "Unit " + u; }
+const STOP = new Set("which that this with from have been were their there these those what when will would into than then they them also only most more such other about after before each both does between under over your using used given following statement statements correct incorrect true false option options among assertion reason because while where shown below above same different number cannot could should".split(" "));
+function toks(s){ return (String(s).replace(/<[^>]+>/g, " ").toLowerCase().match(/[a-z0-9α-ω]{4,}/g) || []).filter(w => !STOP.has(w)); }
+const SECIDX = {};
+function secIndex(u){
+  if (SECIDX[u]) return SECIDX[u];
+  const N = NOTES.find(x => x.u === u), I = {secs:[], df:{}};
+  if (N) N.s.forEach((s, k) => { if (!/^(What gets asked most|Using the score estimate)/i.test(s.h)) I.secs.push({k, h:s.h, set:new Set(toks(s.h + " " + s.i.join(" ")))}); });
+  I.secs.forEach(s => s.set.forEach(w => I.df[w] = (I.df[w] || 0) + 1));
+  return SECIDX[u] = I;
+}
+function bestSec(u, q){
+  const ws = new Set(toks(q.q + " " + q.o[q.a] + " " + q.e)); let best = null, bs = 0;
+  for (const v of (q.u === 11 ? [u, 10] : [u])) { const I = secIndex(v);
+    for (const s of I.secs) { let sc = 0; ws.forEach(w => { if (s.set.has(w)) sc += Math.log(1 + I.secs.length / I.df[w]); }); if (sc > bs) { bs = sc; best = {...s, u:v}; } } }
+  return bs >= 1.5 ? best : null;
+}
+function unitStats(r){
+  const Q = flat(r.p), U = {}, cnt = {A:0, B:0, C:0};
+  Q.forEach((q, i) => {
+    const u = DU(q.u), P = PARTS[q.part], x = U[u] || (U[u] = {n:0, att:0, cor:0, wr:0, hc:0, lost:0, wq:[]});
+    x.n++;
+    const a = r.ans[i];
+    if (a == null || cnt[q.part] >= P.lim) return;
+    cnt[q.part]++; x.att++;
+    if (a === q.a) { x.cor++; if (r.hint[i]) { x.hc++; x.wq.push(i); } }
+    else { x.wr++; x.lost += P.pos + P.neg; x.wq.push(i); }
+  });
+  return U;
+}
+const packUnits = U => Object.fromEntries(Object.entries(U).map(([u, x]) => [u, [x.n, x.att, x.cor, x.wr, x.hc, x.lost]]));
+const unpackUnits = P => Object.fromEntries(Object.entries(P || {}).map(([u, a]) => [u, {n:a[0], att:a[1], cor:a[2], wr:a[3], hc:a[4], lost:a[5]}]));
+const wrongList = U => Object.values(U).flatMap(x => x.wq).sort((a, b) => a - b);
+const pct = x => Math.round(x * 100) + "%";
+function ustat(x){
+  if (!x.att) return ["Not answered", "var(--grey)", "vno"];
+  const acc = x.cor / x.att;
+  if (x.att < 2) return [acc === 1 ? "Right, but only 1 answered" : "Wrong, only 1 answered", acc === 1 ? "var(--green)" : "var(--red)", acc === 1 ? "vmid" : "vno"];
+  if (acc >= 0.75) return ["Strong", "var(--green)", "vok"];
+  if (acc >= 0.5) return ["Fair", "var(--hintb)", "vmid"];
+  return ["Weak", "var(--red)", "vno"];
+}
+function unitTable(rows, lastCol){
+  return `<div class="scroll"><table class="utab"><thead><tr><th>Unit</th><th>Questions</th><th>Answered</th><th>Right</th><th>Wrong</th><th>Accuracy</th>${lastCol ? `<th>${lastCol.h}</th>` : ""}<th>Status</th></tr></thead><tbody>`
+    + rows.map(x => { const [lab, col, cls] = ustat(x), acc = x.att ? x.cor / x.att : 0;
+      return `<tr><td><button class="linkbtn" data-u="${x.u}">${esc(uname(x.u))}</button></td><td>${x.n}</td><td>${x.att}</td><td>${x.cor}</td><td>${x.wr}</td><td><span class="ubar"><i style="width:${x.att ? pct(acc) : "0%"};background:${col}"></i></span>${x.att ? pct(acc) : "–"}</td>${lastCol ? `<td>${lastCol.f(x)}</td>` : ""}<td class="${cls}">${lab}</td></tr>`; }).join("")
+    + `</tbody></table></div>`;
+}
+function revList(u, items){
+  const c = {};
+  for (const [p, i] of items) { const q = flat(p)[i]; if (!q || DU(q.u) !== u) continue; const s = bestSec(u, q); if (s) { const id = s.u + ":" + s.k; c[id] = c[id] ? {...c[id], n:c[id].n + 1} : {u:s.u, k:s.k, h:s.h, n:1}; } }
+  const L = Object.values(c).sort((a, b) => b.n - a.n).slice(0, 4);
+  return L.length ? `<div>Revise these sections first:</div><ul>${L.map(s => `<li><button class="linkbtn" data-u="${s.u}" data-k="${s.k}">${esc(s.h)}</button>${s.n > 1 ? ` (${s.n} questions)` : ""}</li>`).join("")}</ul>` : "";
+}
+function weakCards(list, items, oneAttempt){
+  return `<div class="weak">` + list.map(x => {
+    const line = !x.att ? `You didn't answer any of the ${x.n} questions from this unit${oneAttempt ? "" : " in any attempt"}, so it may be one to read from the start.`
+      : `You got ${x.wr} wrong out of ${x.att} answered (${pct(x.cor / x.att)} right)${oneAttempt ? `, losing ${x.lost} marks here` : ""}.${x.hc ? ` ${x.hc} of your right answers came after opening the hint.` : ""}`;
+    return `<div><b>${esc(uname(x.u))}</b><span>${line}</span>${revList(x.u, items)}<div class="row"><button class="btn pri" data-u="${x.u}">Open these notes</button></div></div>`;
+  }).join("") + `</div>`;
+}
+function pickWeak(rows, n){
+  return rows.map(x => ({...x, w: x.lost + x.hc * 1 + (!x.att && x.n >= 4 ? 4 + x.n / 4 : 0) + (x.att >= 2 && x.cor / x.att < 0.5 ? 2 : 0)}))
+    .filter(x => x.w > 0).sort((a, b) => b.w - a.w || (a.att ? a.cor / a.att : 0) - (b.att ? b.cor / b.att : 0)).slice(0, n);
+}
+function drawAnalysis(r){
+  const U = unitStats(r), rows = Object.entries(U).map(([u, x]) => ({u:+u, ...x})).sort((a, b) => a.u - b.u);
+  const weak = pickWeak(rows, 4), items = rows.flatMap(x => x.wq.map(i => [r.p, i]));
+  const strong = rows.filter(x => x.att >= 2 && x.cor / x.att >= 0.75).map(x => uname(x.u).replace(/^Unit \d+: /, ""));
+  const use = PK.map(k => { const x = r.parts[k], P = PARTS[k], left = P.lim - x.att, acc = x.att ? x.cor / x.att : 0;
+    let t = `Part ${k}: you answered ${x.att} of the ${P.lim} that count, with ${x.cor} right (${x.att ? pct(acc) : "no answers"}).`;
+    if (left > 0) t += ` The other ${left} answer${left > 1 ? "s" : ""} you could have given scored nothing. On average an answer pays off when you get more than 1 in 5 right, so ruling out even one option makes an answer worth giving.`;
+    if (x.att >= 5 && acc < 0.4) t += ` Your accuracy here is low, so revise before you attempt more questions in this part.`;
+    return `<li>${t}</li>`; }).join("");
+  $("ana").innerHTML = `<h3>What to study next</h3>`
+    + (weak.length ? `<p style="margin:0">From this paper, these units cost you the most marks:</p>` + weakCards(weak, items, true)
+                   : `<p style="margin:0">No weak units stood out in this paper. Try another paper to check other topics.</p>`)
+    + (strong.length ? `<p>Strong units in this paper: ${esc(strong.join(", "))}.</p>` : "")
+    + `<h4>How you used the paper</h4><ul>${use}${r.hints ? `<li>You opened ${r.hints} hint${r.hints > 1 ? "s" : ""}. The real exam has none, so try the next paper without them.</li>` : ""}</ul>`
+    + `<h4>Every unit in this paper</h4>` + unitTable(rows)
+    + `<p class="vnote">Each unit has only a few questions in one paper, so one or two answers can change its status. The sections to revise are matched to your wrong answers and to right answers you needed a hint for. My progress adds up every paper you finish.</p>`
+    + `<div class="row" style="margin-top:12px"><button class="btn" data-act="wrong">Show my wrong answers</button><button class="btn pri" data-act="prog">See my progress</button></div>`;
+}
+function notesClick(e){
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.act === "prog") return progress();
+  if (b.dataset.act === "wrong") { $("fkind").value = "w"; $("fpart").value = ""; drawReview(); $("fkind").scrollIntoView({block:"start"}); return; }
+  if (b.dataset.act === "papers") return home();
+  if (b.dataset.act === "export") return exportProgress();
+  if (b.dataset.act === "import") return $("pfile").click();
+  if (b.dataset.u !== undefined) study(+b.dataset.u, b.dataset.k !== undefined ? +b.dataset.k : null);
+}
+$("ana").addEventListener("click", notesClick);
+$("prog").addEventListener("click", notesClick);
+
+/* progress across attempts */
+function histUnits(h){
+  if (h.units) return {U: unpackUnits(h.units), w: h.w || []};
+  const r = S.get(lkey(h.p));
+  if (r && r.at === h.at && r.ans) { const U = unitStats(r); return {U, w: wrongList(U)}; }
+  return null;
+}
+function progress(){
+  const h = S.get("csirmock.hist", []);
+  if (!h.length) {
+    $("prog").innerHTML = `<div class="card ana"><p style="margin:0">You haven't finished a paper yet. When you submit one, your score, your weak units and what to revise will show here.</p><p><button class="btn pri" data-act="papers">Choose a paper</button></p></div>` + storeNote();
+    show("progress"); return;
+  }
+  const cat = getCat(), withNew = S.get("csirmock.cutnew", true);
+  const tot = h.map(x => x.total), best = Math.max(...tot), last = h[h.length - 1], last3 = tot.slice(-3), avg3 = last3.reduce((a, b) => a + b, 0) / last3.length;
+  const agg = {}; let nU = 0; const items = [];
+  h.forEach(x => { const d = histUnits(x); if (!d) return; nU++;
+    for (const [u, y] of Object.entries(d.U)) { const a = agg[u] || (agg[u] = {u:+u, n:0, att:0, cor:0, wr:0, hc:0, lost:0}); for (const f of ["n","att","cor","wr","hc","lost"]) a[f] += y[f]; }
+    d.w.forEach(i => items.push([x.p, i])); });
+  const lastD = histUnits(last), rows = Object.values(agg).sort((a, b) => a.u - b.u), weak = pickWeak(rows, 4);
+  const done = new Set(h.map(x => x.p)), notYet = PAPERS.map((_, i) => i).filter(i => !done.has(i));
+  const show20 = h.slice(-20), f = x => (+x.toFixed(1)).toString();
+  const trend = `<div class="trend" role="img" aria-label="Scores of your last ${show20.length} attempts">` + show20.map(x => `<div style="height:${Math.max(0, x.total) / 200 * 120}px" title="Paper ${x.p + 1}, ${esc(new Date(x.at).toLocaleDateString())}: ${x.total}"><span>${f(x.total)}</span></div>`).join("") + `</div>`
+    + `<div class="tlab">` + show20.map(x => `<span>P${x.p + 1}</span>`).join("") + `</div>`;
+  let move = "";
+  if (h.length >= 2) { const d = last.total - h[h.length - 2].total; move = d > 0 ? `up ${f(d)} on the attempt before` : d < 0 ? `down ${f(-d)} on the attempt before` : "the same as the attempt before"; }
+  $("prog").innerHTML = `<div class="stats3"><div>Papers finished<b>${h.length}</b></div><div>Best score<b>${f(best)}</b></div><div>Latest score<b>${f(last.total)}</b>${move ? `<span class="note">${move}</span>` : ""}</div><div>Average of last ${last3.length}<b>${f(avg3)}</b></div></div>`
+    + `<div class="card ana"><h3>Where you stand</h3><p style="margin:0">Your latest score estimates as <b>${esc(judge(last.total, cat, withNew).short)}</b> for ${esc(CATS.find(c => c[0] === cat)[1])}, and your best as <b>${esc(judge(best, cat, withNew).short)}</b>. To be safe for JRF in this category, aim for ${Math.ceil(judge(0, cat, withNew).rows[0].hi * 2)} / 200 or more. These are estimates from past cut-offs, and no mock score can guarantee JRF.</p>`
+    + `<h4>Scores over time</h4>${trend}`
+    + (notYet.length ? `<p>Papers you haven't tried yet: ${notYet.map(i => "Mock Paper " + (i + 1)).join(", ")}. A fresh paper gives a fairer check than repeating one you've seen.</p>` : "") + `</div>`
+    + `<div class="card ana"><h3>What to study next</h3>`
+    + (nU ? (weak.length ? `<p style="margin:0">Across ${nU === 1 ? "your attempt" : `your ${nU} attempts`}, these units cost you the most marks:</p>` + weakCards(weak, items, false) : `<p style="margin:0">No unit stands out as weak yet. Keep going with the papers you haven't tried.</p>`)
+           : `<p style="margin:0">Your earlier attempts were made before unit analysis was added, so they show only scores. Finish one more paper to see your weak units.</p>`)
+    + (nU ? `<h4>Every unit, all attempts together</h4>` + unitTable(rows, lastD ? {h:"Latest paper", f:x => { const y = lastD.U[x.u]; return y && y.att ? `${y.cor} of ${y.att} right` : "–"; }} : null) : "")
+    + (nU && nU < h.length ? `<p class="vnote">${h.length - nU} older attempt${h.length - nU > 1 ? "s were" : " was"} made before unit analysis was added, so ${h.length - nU > 1 ? "they count" : "it counts"} only in the scores.</p>` : "")
+    + `</div>` + storeNote();
+  show("progress");
+}
+function storeNote(){
+  let framed = false; try { framed = window.top !== window; } catch (er) { framed = true; }
+  const head = `<div class="card ana"><h3>Where your progress is kept</h3><p style="margin:0">Your scores and answers are saved only in this browser on this device, under your own login. Another phone or browser starts empty, and clearing this browser's data or using a private window loses them.`;
+  if (framed) return head + `</p></div>`;
+  return head + ` To move them, download your progress here and load the file on the other device after signing in with the same login.</p>`
+    + `<div class="row" style="margin-top:12px"><button class="btn" data-act="export">Download my progress</button><button class="btn" data-act="import">Load a progress file</button><input type="file" id="pfile" accept=".json,application/json" hidden></div><p class="note" id="pmsg" aria-live="polite"></p></div>`;
+}
+function exportProgress(){
+  const data = {app:"csir-mock", v:1, user: typeof CUR !== "undefined" && CUR ? CUR.u : "", hist: S.get("csirmock.hist", []), last: PAPERS.map((_, i) => S.get(lkey(i)) || null)};
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:"application/json"}));
+    a.download = "csir-mock-progress" + (data.user ? "-" + data.user : "") + ".json"; document.body.appendChild(a); a.click(); a.remove();
+    $("pmsg").textContent = "Your progress file was downloaded."; }
+  catch (er) { $("pmsg").textContent = "This browser didn't allow the download."; }
+}
+document.addEventListener("change", e => {
+  if (e.target.id !== "pfile" || !e.target.files.length) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const d = JSON.parse(fr.result); if (d.app !== "csir-mock" || !Array.isArray(d.hist)) throw 0;
+      const H = S.get("csirmock.hist", []), seen = new Set(H.map(x => x.at)); let n = 0;
+      for (const x of d.hist) if (x && typeof x.total === "number" && x.p >= 0 && x.p < PAPERS.length && !seen.has(x.at)) { H.push(x); n++; }
+      H.sort((a, b) => a.at - b.at); S.set("csirmock.hist", H.slice(-100));
+      (d.last || []).forEach((r, i) => { if (r && r.p === i && Array.isArray(r.ans) && i < PAPERS.length) { const o = S.get(lkey(i)); if (!o || o.at < r.at) S.set(lkey(i), r); } });
+      progress(); $("pmsg").textContent = n ? `Loaded ${n} attempt${n > 1 ? "s" : ""} from the file.` : "That file had no attempts that aren't already here.";
+    } catch (er) { $("pmsg").textContent = "That file isn't a progress file from this site."; }
+  };
+  fr.readAsText(e.target.files[0]); e.target.value = "";
+});
+
 function drawReview(){
   const r = curR, fp = $("fpart").value, fk = $("fkind").value;
   const items = Qs.map((q,i) => {
