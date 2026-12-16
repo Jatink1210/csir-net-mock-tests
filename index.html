@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSIR NET Life Sciences mock tests</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#121418);--pane:light-dark(#fff,#1b1e24);--ink:light-dark(#1b1f24,#e7e9ec);--mute:light-dark(#5b6470,#9aa3ad);--line:light-dark(#cfd6de,#353b45);--brand:light-dark(#1f4e8c,#244f8a);--soft:light-dark(#e7eef8,#1e2a3b);--brandtx:light-dark(#1f4e8c,#8fb6ee);--green:#2e9a44;--red:#d33a2c;--purple:#6b3fa0;--grey:light-dark(#e2e5e9,#3a3f48);--hint:light-dark(#fff7dc,#3a3218);--hintb:light-dark(#e8c96a,#8a7330)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,"Helvetica Neue",Helvetica,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--pane);border-radius:3px;font-size:14px;font-weight:600}
+.btn:hover{filter:brightness(.96)}
+.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.ok{background:var(--green);border-color:var(--green);color:#fff}
+.vio{background:var(--purple);border-color:var(--purple);color:#fff}
+.warn{background:#c9531b;border-color:#c9531b;color:#fff}
+.bar{background:var(--brand);color:#fff}
+.bar .in{max-width:1240px;margin:auto;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:44px;height:44px;flex:none}
+.bar h1{font-size:19px;margin:0;line-height:1.2}
+.bar small{display:block;opacity:.85;font-size:13px;font-weight:400}
+.wrap{max-width:1240px;margin:auto;padding:24px 16px}
+.card{background:var(--pane);border:1px solid var(--line);border-radius:4px}
+/* login */
+#login .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+#login form{padding:24px}
+#login h2,#home h2,#instr h2,#result h2{margin:0 0 12px;font-size:24px;line-height:1.15}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:3px;background:var(--pane)}
+.err{color:var(--red);font-size:14px;min-height:21px;margin:8px 0 0}
+.facts{padding:24px;background:var(--soft);border:1px solid var(--line);border-radius:4px}
+.facts table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.facts td,.facts th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.note{font-size:13px;color:var(--mute)}
+/* home */
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.paper{padding:18px;display:flex;flex-direction:column;gap:10px}
+.paper h3{margin:0;font-size:20px}
+.paper .st{font-size:14px;color:var(--mute)}
+.paper .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.hist{margin-top:28px}
+.hist table{width:100%;border-collapse:collapse;background:var(--pane);border:1px solid var(--line);font-size:14px}
+.hist th,.hist td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.choice{padding:24px;display:flex;flex-direction:column;gap:10px;text-align:left;border:1px solid var(--line);background:var(--pane);border-radius:4px;min-height:180px}
+.choice:hover{border-color:var(--brand)}
+.choice .ch{font-size:22px;font-weight:700;color:var(--brandtx)}
+.choice .cd{color:var(--mute);font-size:15px}
+.choice .go{margin-top:auto;font-weight:700;color:var(--brandtx)}
+.study{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-top:16px;align-items:start}
+.unav{padding:8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+.unav button{text-align:left;border:0;background:none;padding:10px 12px;border-radius:3px;font-size:14px;min-height:44px}
+.unav button[aria-current=true]{background:var(--brand);color:#fff;font-weight:700}
+.unav button:not([aria-current=true]):hover{background:var(--soft)}
+.ncont{padding:24px}
+.ncont h2{margin:0 0 4px;font-size:24px}
+.ncont h3{font-size:18px;margin:24px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ncont ul{margin:0;padding-left:20px}
+.ncont li{margin:6px 0;line-height:1.55}
+.npager{display:flex;justify-content:space-between;gap:8px;margin-top:24px;flex-wrap:wrap}
+@media(max-width:900px){.study{grid-template-columns:1fr}.unav{position:static;max-height:none;flex-direction:row;overflow-x:auto}.unav button{flex:none;white-space:nowrap}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* instructions */
+#instr .card{padding:24px}
+#instr ol{padding-left:22px}#instr li{margin:6px 0}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0}
+.legend div{display:flex;gap:10px;align-items:center;font-size:14px}
+.mtab{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.mtab th,.mtab td{border:1px solid var(--line);padding:8px;text-align:center}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:15px}
+.agree input{width:22px;height:22px;flex:none;margin-top:1px}
+/* exam */
+#exam{height:100dvh;display:flex;flex-direction:column}
+#exam .bar .in{max-width:none;padding:8px 16px}
+.cand{margin-left:auto;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:4px}
+.cphoto{width:66px;height:60px;flex:none;object-fit:cover;object-position:center top;border:2px solid #fff;border-radius:3px;background:#fff;display:block}
+.cand .t{font-size:13px;line-height:1.35}
+.cand b{font-size:15px}
+.clock{font:700 20px/1 "Courier New",monospace;background:#fff;color:#1f4e8c;padding:8px 10px;border-radius:3px;white-space:nowrap}
+.clock.low{background:#ffe1de;color:#b3241a}
+.strip{background:var(--soft);border-bottom:1px solid var(--line);padding:6px 16px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+.main{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--pane)}
+.tabs{display:flex;gap:4px;padding:8px 12px 0;border-bottom:2px solid var(--brand);overflow-x:auto;flex:none}
+.tabs button{border:1px solid var(--line);border-bottom:0;background:var(--grey);padding:8px 14px;border-radius:4px 4px 0 0;font-size:14px;font-weight:600;white-space:nowrap;min-height:40px}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;flex:none}
+.qhead b{font-size:16px}
+.mk{color:var(--mute)}.mk em{color:var(--green);font-style:normal;font-weight:700}.mk i{color:var(--red);font-style:normal;font-weight:700}
+.qbody{flex:1;overflow:auto;padding:16px 18px 24px}
+.qtext{font-size:17px;line-height:1.6;max-width:900px}
+.opts{list-style:none;padding:0;margin:18px 0;max-width:900px}
+.opts label{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.opts label:hover{background:var(--soft)}
+.opts input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--brand)}
+.opts .ol{font-weight:700;min-width:20px}
+.hintbtn{min-height:40px;padding:6px 14px;border:1px solid var(--hintb);background:var(--hint);border-radius:3px;font-size:14px;font-weight:600}
+.hintbox{margin-top:10px;padding:12px 14px;background:var(--hint);border:1px solid var(--hintb);border-radius:4px;max-width:900px;font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg);flex:none}
+.acts .sp{flex:1}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--pane)}
+.side .legend{padding:12px;margin:0;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr;gap:8px}
+.side .legend div{font-size:12.5px;gap:8px}
+.side .legend .pb{width:34px;height:30px;font-size:13px}
+.ptitle{background:var(--brand);color:#fff;padding:8px 12px;font-weight:700;font-size:14px}
+.pal{flex:1;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,44px);gap:8px;align-content:start}
+.side .foot{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px}
+.side .foot .btn{flex:1}
+.pb{width:44px;height:40px;border:1px solid var(--line);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;position:relative;padding:0;flex:none}
+.s-nv{background:var(--grey);color:var(--ink);border-radius:4px}
+.s-na{background:var(--red);border-color:var(--red);color:#fff;border-radius:4px 4px 18px 18px}
+.s-an{background:var(--green);border-color:var(--green);color:#fff;border-radius:18px 18px 4px 4px}
+.s-mr{background:var(--purple);border-color:var(--purple);color:#fff;border-radius:50%}
+.s-am{background:var(--purple);border-color:var(--purple);color:#fff;border-radius:50%}
+.s-am::after{content:"";position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;background:var(--green);border:2px solid #fff;border-radius:50%}
+.pal .cur{outline:3px solid #f2a900;outline-offset:2px}
+.palbtn{display:none}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,14,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .card{max-width:640px;width:100%;max-height:90dvh;overflow:auto;padding:20px}
+.modal h3{margin:0 0 10px;font-size:20px}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.sum{width:100%;border-collapse:collapse;font-size:14px}
+.sum th,.sum td{border:1px solid var(--line);padding:7px;text-align:center}
+/* results */
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;margin-top:12px}
+.big{padding:24px;background:var(--brand);color:#fff;border-radius:4px;display:flex;flex-direction:column;justify-content:center}
+.big .n{font-size:64px;font-weight:700;line-height:1}
+.big .n span{font-size:26px;opacity:.8}
+.big p{margin:10px 0 0;font-size:15px}
+.parts{padding:18px}
+.prow{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:12px 0;font-size:14px}
+.track{height:14px;background:var(--grey);border-radius:7px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--green)}
+.rtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.rtab th,.rtab td{border:1px solid var(--line);padding:7px;text-align:center}
+/* verdict */
+.verdict{padding:18px;margin-top:20px}
+.verdict .vh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.verdict .vh h3{margin:0;font-size:19px;color:var(--brandtx)}
+.verdict select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:3px;background:var(--pane);color:var(--ink);font-size:16px}
+.vbox{margin:14px 0;padding:12px 14px;border-radius:4px;border-left:6px solid var(--grey);background:var(--soft);font-size:16px}
+.vbox.v-ok{border-left-color:var(--green)}.vbox.v-mid{border-left-color:var(--hintb)}.vbox.v-no{border-left-color:var(--red)}
+.vbox b{font-size:18px}
+.vtab{width:100%;border-collapse:collapse;font-size:14px}
+.vtab th,.vtab td{border:1px solid var(--line);padding:7px;text-align:center}
+.vtab td:first-child,.vtab th:first-child{text-align:left}
+.vok{color:var(--green);font-weight:700}.vmid{color:light-dark(#8a6a00,#e8c96a);font-weight:700}.vno{color:var(--red);font-weight:700}
+.vnote{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.vchk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+.vchk input{width:20px;height:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px;align-items:center}
+.filters select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:3px;background:var(--pane);font-size:16px}
+.rv{padding:16px;margin-bottom:12px}
+.rv .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.tag{padding:2px 8px;border-radius:10px;font-size:12.5px;font-weight:700;color:#fff}
+.t-c{background:var(--green)}.t-w{background:var(--red)}.t-u{background:#6c757d}
+.rv ol{list-style:none;padding:0;margin:10px 0}
+.rv li{padding:7px 10px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px;font-size:15px}
+.rv li.right{border-color:var(--green);background:light-dark(#e8f6eb,#16301d)}
+.rv li.wrong{border-color:var(--red);background:light-dark(#fdecea,#3a1b18)}
+.rv .ex{font-size:15px;background:var(--soft);padding:10px 12px;border-radius:4px}
+@media(max-width:900px){
+ #login .wrap,.score{grid-template-columns:minmax(0,1fr)}
+ .body{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;top:0;right:0;bottom:0;width:min(330px,92vw);z-index:15;box-shadow:-4px 0 20px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .2s}
+ .side.open{transform:none}
+ .palbtn{display:inline-flex;align-items:center}
+ .cand .t{display:none}
+ .cphoto{width:52px;height:47px}
+ .bar h1{font-size:16px}
+}
+@media(max-width:600px){#exam .bar .logo{display:none}#exam .bar small{display:none}}
+.sm{display:none}
+@media(max-width:600px){
+ .lg{display:none}.sm{display:inline}
+ .wrap{padding:16px 12px}
+ #login h2,#home h2,#instr h2,#result h2,.top h2,.ncont h2{font-size:21px!important}
+ .bar .in{padding:8px 12px;gap:10px;flex-wrap:nowrap}
+ .bar .logo{width:34px;height:34px}
+ .bar h1{font-size:15px}.bar small{font-size:11.5px}
+ #login form,.facts,#instr .card,.ncont{padding:16px}
+ .choice{padding:18px;min-height:0}
+ .choice .ch{font-size:20px}
+ .big{padding:18px}.big .n{font-size:48px}.big .n span{font-size:20px}
+ .parts{padding:14px}
+ .rtab,.vtab,.hist table,.mtab{font-size:13px}
+ .rtab th,.rtab td,.vtab th,.vtab td{padding:6px 4px}
+ .verdict{padding:14px}
+ .vbox{font-size:15px}
+ /* exam: compact phone layout */
+ #exam .bar .in{padding:4px 8px;gap:8px}
+ #exam .bar h1{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #exam .bar .in>div:not(.cand){flex:1;min-width:0}
+ .cand{margin-left:0;gap:8px;padding:3px 6px;flex:none}
+ .cand .tl{display:none}
+ .cphoto{width:38px;height:34px;border-width:1px}
+ .clock{font-size:16px;padding:5px 7px}
+ .strip{padding:3px 8px;font-size:12px;gap:8px;flex-wrap:nowrap}
+ .strip #limitshort{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .palbtn{min-height:32px!important;padding:2px 10px;font-size:12.5px;flex:none}
+ .tabs{padding:4px 6px 0;gap:3px}
+ .tabs button{padding:4px 9px;font-size:13px;min-height:32px;flex:1}
+ .qhead{padding:5px 10px;font-size:12.5px;flex-wrap:nowrap;align-items:baseline}
+ .qhead b{font-size:15px}
+ .qhead .note{font-size:12px;white-space:nowrap}
+ .qbody{padding:10px 10px 14px}
+ .qtext{font-size:15.5px;line-height:1.5}
+ .opts{margin:10px 0}
+ .opts label{font-size:15px;gap:10px;padding:8px 10px;margin:0 0 6px}
+ .opts input{width:18px;height:18px}
+ .hintbtn{min-height:36px;padding:4px 12px}
+ .hintbox{font-size:14.5px;padding:10px 12px}
+ .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+ .acts .sp{display:none}
+ .acts .btn{min-height:40px;padding:4px 4px;font-size:12.5px;line-height:1.15}
+ #bback{order:1}#bsave{order:2;grid-column:span 2;font-size:14.5px}#bnext{order:3}
+ #bmr{order:4}#bsmr{order:5}#bclear{order:6}#bsub{order:7}
+ .side .legend .pb{width:30px;height:28px}
+ .modal .card{padding:16px}
+}
+@media(max-width:360px){.cphoto{width:34px;height:31px}.clock{font-size:15px;padding:4px 6px}.tabs button{padding:4px 6px;font-size:12px}.acts .btn{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar" id="topbar"><div class="in">
+<svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff"/><path d="M15 9c8 6 6 10 0 13s-8 7 0 13M29 9c-8 6-6 10 0 13s8 7 0 13" stroke="#1f4e8c" stroke-width="2.6" fill="none"/><path d="M17 14h10M16 22h12M17 30h10" stroke="#2e9a44" stroke-width="2.2"/></svg>
+<div><h1>CSIR NET Life Sciences · Practice CBT</h1><small>Unofficial practice mock tests. Not connected with NTA or CSIR.</small></div>
+</div></header>
+
+<section id="login" hidden><div class="wrap">
+<form class="card" id="lf" autocomplete="off">
+<h2>Candidate login</h2>
+<p class="note" style="margin:0">Sign in with the user ID and password you were given.</p>
+<label for="uid">User ID</label><input type="text" id="uid" autocapitalize="off" spellcheck="false">
+<label for="pwd">Password</label><input type="password" id="pwd">
+<p class="err" id="lerr" role="alert"></p>
+<button class="btn pri" type="submit" style="width:100%;margin-top:6px">Sign in</button>
+</form>
+<div class="facts">
+<h2>Exam pattern used in these mocks</h2>
+<p style="margin:0">Single paper, 3 hours, 200 marks. Six full papers of 145 questions each, written to the current Life Sciences scheme, plus quick study notes for all 13 units.</p>
+<table><thead><tr><th>Part</th><th>Questions</th><th>Attempt</th><th>Marks each</th><th>Wrong answer</th></tr></thead>
+<tbody><tr><td>A</td><td>20</td><td>15</td><td>2</td><td>−0.5</td></tr><tr><td>B</td><td>50</td><td>35</td><td>2</td><td>−0.5</td></tr><tr><td>C</td><td>75</td><td>25</td><td>4</td><td>−1</td></tr></tbody></table>
+</div>
+</div></section>
+
+<section id="menu" hidden><div class="wrap">
+<div class="top"><h2 style="margin:0" id="welcome">Welcome</h2><button class="btn" id="logout">Sign out</button></div>
+<p class="note">What would you like to do?</p>
+<div class="choices">
+<button class="choice" id="gostudy"><span class="ch">Study</span><span class="cd">Quick revision notes for all 13 Life Sciences units, plus exam strategy and Part A shortcuts.</span><span class="go">Open the notes</span></button>
+<button class="choice" id="gotest"><span class="ch">Take a test</span><span class="cd">Six full mock papers of 145 questions each, timed and scored like the real exam, with hints.</span><span class="go">Choose a paper</span></button>
+</div>
+</div></section>
+
+<section id="study" hidden><div class="wrap">
+<div class="top"><h2 style="margin:0">Quick study notes</h2><button class="btn" id="sback">Back</button></div>
+<p class="note">Short, high-yield revision points. Use them to revise, alongside a standard textbook for anything you are unsure of.</p>
+<div class="study"><nav class="card unav" id="unav" aria-label="Units"></nav><article class="card ncont" id="ncont"></article></div>
+</div></section>
+
+<section id="home" hidden><div class="wrap">
+<div class="top"><h2 style="margin:0">Mock tests</h2><button class="btn" id="tback">Back</button></div>
+<p class="note">Choose a paper. Your progress is saved in this browser, so you can close the page and resume later.</p>
+<div class="papers" id="papers"></div>
+<div class="hist" id="hist"></div>
+</div></section>
+
+<section id="instr" hidden><div class="wrap"><div class="card">
+<h2 id="ititle">General instructions</h2>
+<ol>
+<li>The paper has three parts. <b>Part A</b> (general aptitude) has 20 questions, of which you may answer 15. <b>Part B</b> has 50 questions, of which you may answer 35. <b>Part C</b> has 75 questions, of which you may answer 25. The system will not let you save more answers than this in a part; clear an answer first if you want to change which questions you attempt.</li>
+<li>Total time is 3 hours. The clock at the top right counts down, and the paper is submitted automatically when it reaches zero.</li>
+<li>Click an option and press <b>Save &amp; Next</b> to save it. An option you select but do not save is not counted.</li>
+<li><b>Mark for Review &amp; Next</b> flags a question to look at again. A saved answer that is also marked for review is still evaluated.</li>
+<li><b>Clear Response</b> removes the saved answer for the question on screen.</li>
+<li>Each question has a <b>Show hint</b> button. The real exam has no hints; the number of hints you open is shown with your result.</li>
+</ol>
+<table class="mtab"><thead><tr><th>Part</th><th>Correct</th><th>Wrong</th><th>Not answered</th></tr></thead><tbody><tr><td>A</td><td>+2</td><td>−0.5</td><td>0</td></tr><tr><td>B</td><td>+2</td><td>−0.5</td><td>0</td></tr><tr><td>C</td><td>+4</td><td>−1</td><td>0</td></tr></tbody></table>
+<p style="margin:16px 0 4px"><b>Question palette</b></p>
+<div class="legend">
+<div><span class="pb s-nv">1</span>You have not visited the question</div>
+<div><span class="pb s-na">2</span>You have not answered the question</div>
+<div><span class="pb s-an">3</span>You have answered the question</div>
+<div><span class="pb s-mr">4</span>Not answered, marked for review</div>
+<div><span class="pb s-am">5</span>Answered and marked for review (will be evaluated)</div>
+</div>
+<label class="agree"><input type="checkbox" id="agree"> I have read and understood the instructions. I am ready to begin.</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="iback">Back</button><button class="btn pri" id="go" disabled>I am ready to begin</button></div>
+</div></div></section>
+
+<section id="exam" hidden>
+<header class="bar"><div class="in">
+<svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff"/><path d="M15 9c8 6 6 10 0 13s-8 7 0 13M29 9c-8 6-6 10 0 13s8 7 0 13" stroke="#1f4e8c" stroke-width="2.6" fill="none"/><path d="M17 14h10M16 22h12M17 30h10" stroke="#2e9a44" stroke-width="2.2"/></svg>
+<div><h1 id="etitle">Life Sciences · Mock Paper</h1><small>Unofficial practice mock</small></div>
+<div class="cand">
+<img class="cphoto" id="cphoto" src="" width="66" height="60" alt="Candidate photo">
+<div class="t">Candidate: <b id="cname"></b><br>Subject: Life Sciences</div>
+<div><div class="note tl" style="color:#fff;opacity:.85;font-size:12px">Time left</div><div class="clock" id="clock" aria-live="off" aria-label="Time left">03:00:00</div></div>
+</div>
+</div></header>
+<div class="strip"><span id="limitinfo" class="lg"></span><span id="limitshort" class="sm"></span><button class="btn palbtn" id="palbtn">Question palette</button></div>
+<div class="body">
+<div class="main">
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="qhead"><div><b id="qno">Question 1</b> <span class="mk" id="qmk"></span></div><div class="note" id="qstat"></div></div>
+<div class="qbody" id="qbody"></div>
+<div class="acts">
+<button class="btn ok" id="bsave">Save &amp; Next</button>
+<button class="btn warn" id="bsmr" aria-label="Save and Mark for Review"><span class="lg">Save &amp; Mark for Review</span><span class="sm">Save &amp; Mark</span></button>
+<button class="btn" id="bclear" aria-label="Clear Response"><span class="lg">Clear Response</span><span class="sm">Clear</span></button>
+<button class="btn vio" id="bmr" aria-label="Mark for Review and Next"><span class="lg">Mark for Review &amp; Next</span><span class="sm">Mark &amp; Next</span></button>
+<span class="sp"></span>
+<button class="btn" id="bback" aria-label="Back"><span class="lg">&lt;&lt; Back</span><span class="sm">‹ Back</span></button>
+<button class="btn" id="bnext" aria-label="Next"><span class="lg">Next &gt;&gt;</span><span class="sm">Next ›</span></button>
+<button class="btn pri" id="bsub">Submit</button>
+</div>
+</div>
+<aside class="side" id="side">
+<div class="legend" id="leg"></div>
+<div class="ptitle" id="ptitle">Part A</div>
+<div class="pal" id="pal"></div>
+<div class="foot"><button class="btn palbtn" id="palclose">Close</button><button class="btn pri" id="bsub2">Submit</button></div>
+</aside>
+</div>
+</section>
+
+<section id="result" hidden><div class="wrap">
+<div class="top"><h2 id="rtitle" style="margin:0">Result</h2><button class="btn" id="rhome">Back to papers</button></div>
+<div class="score">
+<div class="big"><div class="n" id="rscore">0<span> / 200</span></div><p id="rline"></p></div>
+<div class="card parts"><div id="rbars"></div><table class="rtab" id="rtab"></table></div>
+</div>
+<div class="card verdict" id="verdict" aria-live="polite"></div>
+<div class="filters"><b>Answer review</b>
+<select id="fpart" aria-label="Part"><option value="">All parts</option><option>A</option><option>B</option><option>C</option></select>
+<select id="fkind" aria-label="Show"><option value="">All questions</option><option value="c">Correct</option><option value="w">Wrong</option><option value="u">Not answered</option><option value="h">Hint opened</option></select>
+</div>
+<div id="review"></div>
+</div></section>
+
+<div class="modal" id="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="mh"><h3 id="mh"></h3><div id="mb"></div><div class="row" id="mr"></div></div></div>
+
+<script src="data.js"></script>
+<script src="notes.js"></script>
+<script src="photo.enc.js"></script>
+<script>
+{
+const USERS = [{"u": "jayita_das", "name": "Jayita Das", "first": "Jayita", "s": "zeH7uYAuLdmPChhqJ8rl4A==", "h": "ivMIAS/SSwVu5uyHdDp53inhSuRq4qj7cZDIMgl+EXA=", "photo": true}, {"u": "aspirant_01", "name": "Aspirant 1", "first": "Aspirant 1", "s": "iQNW0DEebGpO4GphNQ25KA==", "h": "0kRLL1KZILUDW5IIb4tJMgiVCFRHauNIdEe85WypI/U=", "photo": false}, {"u": "aspirant_02", "name": "Aspirant 2", "first": "Aspirant 2", "s": "FNdp2ZcwwoMMClMpPTQd/A==", "h": "A8pykoxATNSMq6AYLD4dtIiqsKZhr2S6ute2TVK47Ys=", "photo": false}], ITER = 150000;
+const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 60"><rect width="66" height="60" fill="#dfe4ea"/><circle cx="33" cy="22" r="11" fill="#9aa5b1"/><path d="M12 60c2-14 11-21 21-21s19 7 21 21z" fill="#9aa5b1"/></svg>');
+let CUR = null;
+const b64d = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+async function derive(pw, salt){ const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:b64d(salt), iterations:ITER}, base, 512)); }
+function same(a, b){ if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; }
+async function unlockPhoto(keyBytes){ const P = window.PHOTO_ENC; if (!P) return PLACEHOLDER;
+  const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+  const buf = new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM", iv:b64d(P.iv)}, key, b64d(P.ct)));
+  let bin = ""; for (let i = 0; i < buf.length; i += 8192) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
+  return "data:image/jpeg;base64," + btoa(bin); }
+function applyUser(u, photo){ CUR = u; $("welcome").textContent = "Welcome, " + u.first; $("cname").textContent = u.name; $("cphoto").src = photo || PLACEHOLDER; }
+const PARTS = {A:{lim:15,pos:2,neg:0.5}, B:{lim:35,pos:2,neg:0.5}, C:{lim:25,pos:4,neg:1}};
+const PK = ["A","B","C"], L = ["1","2","3","4"], DUR = 3*3600;
+const $ = id => document.getElementById(id);
+const S = {
+  k(k){return CUR ? k.replace(/^csirmock\./, "csirmock." + CUR.u + ".") : k},
+  get(k,d){try{const v=localStorage.getItem(this.k(k));return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(this.k(k),JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(this.k(k))}catch(e){}}
+};
+const ses = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}, del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const PAPERS = window.PAPERS || [];
+let st = null, Qs = [], timer = null;
+
+function show(id){ for (const s of ["login","menu","study","home","instr","exam","result"]) $(s).hidden = s !== id; $("topbar").hidden = id === "exam"; window.scrollTo(0,0); }
+function fmtT(s){ s=Math.max(0,s|0); const h=s/3600|0, m=(s%3600)/60|0, x=s%60; return [h,m,x].map(v=>String(v).padStart(2,"0")).join(":"); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function modal(title, html, buttons){
+  $("mh").textContent = title; $("mb").innerHTML = html;
+  $("mr").innerHTML = buttons.map((b,i)=>`<button class="btn ${b.cls||""}" data-i="${i}">${esc(b.t)}</button>`).join("");
+  $("modal").hidden = false;
+  $("mr").onclick = e => { const i = e.target.dataset.i; if (i===undefined) return; $("modal").hidden = true; const f = buttons[i].fn; if (f) f(); };
+  const first = $("mr").querySelector("button"); if (first) first.focus();
+}
+function flat(p){ const P = PAPERS[p]; let n=0; return PK.flatMap(k => P.parts[k].map(x => ({...x, part:k, n:++n}))); }
+const akey = p => "csirmock.att." + p, lkey = p => "csirmock.last." + p;
+
+/* login */
+$("lf").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = $("uid").value.trim().toLowerCase(), pw = $("pwd").value, u = USERS.find(x => x.u === id), btn = e.target.querySelector("button[type=submit],button:not([type])");
+  if (!window.crypto || !crypto.subtle) { $("lerr").textContent = "This browser can't check the password. Please open the page with https in an up-to-date browser."; return; }
+  if (btn) btn.disabled = true; $("lerr").textContent = "Checking…";
+  (async () => {
+    try {
+      const d = await derive(pw, u ? u.s : USERS[0].s);
+      if (!u || !same(d.slice(0, 32), b64d(u.h))) { $("lerr").textContent = "The user ID or password is not correct."; return; }
+      let photo = PLACEHOLDER;
+      if (u.photo) { try { photo = await unlockPhoto(d.slice(32)); ses.set("csirmock.photo", photo); } catch (er) { photo = PLACEHOLDER; } }
+      ses.set("csirmock.auth", u.u); applyUser(u, photo); $("lerr").textContent = ""; $("pwd").value = ""; menu();
+    } finally { if (btn) btn.disabled = false; }
+  })();
+});
+$("logout").onclick = () => { ses.del("csirmock.auth"); ses.del("csirmock.photo"); CUR = null; $("cphoto").src = PLACEHOLDER; show("login"); };
+
+/* menu and study */
+const NOTES = window.NOTES || [];
+function menu(){ clearInterval(timer); timer = null; show("menu"); }
+$("gostudy").onclick = () => study(S.get("csirmock.unit", 0));
+$("gotest").onclick = home;
+$("sback").onclick = menu;
+$("tback").onclick = menu;
+function study(u){
+  const i = Math.max(0, NOTES.findIndex(n => n.u === u)); const N = NOTES[i]; if (!N) return;
+  S.set("csirmock.unit", N.u);
+  $("unav").innerHTML = NOTES.map(n => `<button data-u="${n.u}" aria-current="${n.u===N.u}">${esc(n.t)}</button>`).join("");
+  $("ncont").innerHTML = `<h2>${esc(N.t)}</h2>` + N.s.map(s => `<h3>${esc(s.h)}</h3><ul>${s.i.map(x => `<li>${x}</li>`).join("")}</ul>`).join("")
+    + `<div class="npager">` + (i > 0 ? `<button class="btn" data-u="${NOTES[i-1].u}">Previous: ${esc(NOTES[i-1].t)}</button>` : `<span></span>`)
+    + (i < NOTES.length-1 ? `<button class="btn pri" data-u="${NOTES[i+1].u}">Next: ${esc(NOTES[i+1].t)}</button>` : `<button class="btn pri" id="stotest">Take a test</button>`) + `</div>`;
+  show("study");
+  const cur = $("unav").querySelector('[aria-current="true"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({block:"nearest", inline:"nearest"});
+}
+for (const el of ["unav","ncont"]) $(el).addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "stotest") return home();
+  if (b.dataset.u !== undefined) study(+b.dataset.u);
+});
+
+/* home */
+function home(){
+  clearInterval(timer); timer = null;
+  $("papers").innerHTML = PAPERS.map((P,i) => {
+    const a = S.get(akey(i)), r = S.get(lkey(i));
+    const stx = a ? `In progress · ${fmtT(a.left)} left` : r ? `Last score ${r.total} / 200` : "Not attempted";
+    return `<div class="card paper"><h3>Mock Paper ${i+1}</h3><div class="st">145 questions · 3 hours · 200 marks</div><div class="st"><b>${esc(stx)}</b></div><div class="row">`
+      + (a ? `<button class="btn pri" data-act="resume" data-p="${i}">Resume</button><button class="btn" data-act="restart" data-p="${i}">Start again</button>`
+           : `<button class="btn pri" data-act="start" data-p="${i}">${r?"Attempt again":"Start"}</button>`)
+      + (r ? `<button class="btn" data-act="view" data-p="${i}">View result</button>` : "") + `</div></div>`;
+  }).join("");
+  const h = S.get("csirmock.hist", []);
+  $("hist").innerHTML = h.length ? `<h2 style="font-size:20px">Your attempts</h2><p class="vnote" style="margin:0 0 8px">Estimate column uses category ${esc(CATS.find(c => c[0] === getCat())[1])}. You can change it on any result page. JRF, AP and PhD are estimates from past cut-offs, not a prediction.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Paper</th><th>Score</th><th>Part A</th><th>Part B</th><th>Part C</th><th>Hints</th><th>Estimate</th></tr></thead><tbody>`
+    + h.slice().reverse().map(x => `<tr><td>${esc(new Date(x.at).toLocaleString())}</td><td>${x.p+1}</td><td><b>${x.total}</b></td><td>${x.parts.A.marks}</td><td>${x.parts.B.marks}</td><td>${x.parts.C.marks}</td><td>${x.hints}</td><td>${esc(judge(x.total, getCat(), S.get("csirmock.cutnew", true)).short)}</td></tr>`).join("") + `</tbody></table></div>` : "";
+  show("home");
+}
+$("papers").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const p = +b.dataset.p, act = b.dataset.act;
+  if (act === "resume") return startExam(p, true);
+  if (act === "view") return showResult(S.get(lkey(p)));
+  if (act === "restart") return modal("Start again?", "<p>Your saved answers for this paper will be cleared.</p>", [{t:"Cancel"},{t:"Start again",cls:"pri",fn:()=>{S.del(akey(p)); instr(p);}}]);
+  instr(p);
+});
+
+/* instructions */
+let pendingP = 0;
+function instr(p){ pendingP = p; $("ititle").textContent = `Mock Paper ${p+1}: general instructions`; $("agree").checked = false; $("go").disabled = true; show("instr"); }
+$("agree").onchange = () => { $("go").disabled = !$("agree").checked; };
+$("iback").onclick = home;
+$("go").onclick = () => startExam(pendingP, false);
+
+/* exam */
+function startExam(p, resume){
+  Qs = flat(p);
+  st = (resume && S.get(akey(p))) || {p, cur:0, left:DUR, ans:{}, mark:{}, vis:{}, hint:{}, start:Date.now()};
+  st.sel = {};
+  $("etitle").textContent = `Life Sciences · Mock Paper ${p+1}`;
+  show("exam"); render(); save();
+  clearInterval(timer);
+  timer = setInterval(() => {
+    st.left--; drawClock();
+    if (st.left % 5 === 0) save();
+    if (st.left <= 0) { clearInterval(timer); timer = null; $("modal").hidden = true; finish(true); }
+  }, 1000);
+}
+function save(){ if (st) { const {sel, ...rest} = st; S.set(akey(st.p), rest); } }
+function drawClock(){ const c = $("clock"); c.textContent = fmtT(st.left); c.classList.toggle("low", st.left < 300); }
+function status(i){ const a = st.ans[i] != null, m = st.mark[i]; if (!st.vis[i]) return "nv"; if (a && m) return "am"; if (m) return "mr"; if (a) return "an"; return "na"; }
+function partCount(k){ return Qs.reduce((c,q,i)=> c + (q.part===k && st.ans[i]!=null ? 1 : 0), 0); }
+function render(){
+  const i = st.cur, q = Qs[i], k = q.part, P = PARTS[k];
+  st.vis[i] = true;
+  drawClock();
+  $("tabs").innerHTML = PK.map(t => `<button role="tab" aria-selected="${t===k}" class="${t===k?"on":""}" data-part="${t}">Part ${t} (${partCount(t)}/${PARTS[t].lim})</button>`).join("");
+  const nk = Qs.filter(x=>x.part===k).length;
+  $("limitinfo").textContent = `Part ${k}: answer any ${P.lim} of ${nk}. Answered so far in this part: ${partCount(k)}.`;
+  $("limitshort").textContent = `Part ${k}: ${partCount(k)} of ${P.lim} answered (any ${P.lim} of ${nk})`;
+  $("qno").textContent = `Question ${q.n}`;
+  $("qmk").innerHTML = `· Marks: <em>+${P.pos}</em> / <i>−${P.neg}</i>`;
+  $("qstat").textContent = st.ans[i] != null ? `Saved answer: option ${L[st.ans[i]]}` : "Not answered";
+  const chosen = st.sel[i] != null ? st.sel[i] : st.ans[i];
+  $("qbody").innerHTML = `<div class="qtext">${q.q}</div><ol class="opts">` + q.o.map((o,j) =>
+      `<li><label><input type="radio" name="opt" value="${j}" ${chosen===j?"checked":""}><span class="ol">${L[j]}.</span><span>${o}</span></label></li>`).join("") + `</ol>`
+    + (st.hint[i] ? `<div class="hintbox"><b>Hint:</b> ${q.h}</div>` : `<button class="hintbtn" id="hint">Show hint</button>`);
+  $("qbody").scrollTop = 0;
+  const counts = {nv:0,na:0,an:0,mr:0,am:0};
+  Qs.forEach((x,j) => { if (x.part===k) counts[status(j)]++; });
+  $("leg").innerHTML = [["an","Answered"],["na","Not answered"],["nv","Not visited"],["mr","Marked for review"],["am","Answered & marked for review"]]
+    .map(([s,t]) => `<div><span class="pb s-${s}">${counts[s]}</span>${t}</div>`).join("");
+  $("ptitle").textContent = `Part ${k}: choose a question`;
+  $("pal").innerHTML = Qs.map((x,j) => x.part!==k ? "" : `<button class="pb s-${status(j)} ${j===i?"cur":""}" data-q="${j}" aria-label="Question ${x.n}">${x.n}</button>`).join("");
+  $("bback").disabled = i === 0; $("bnext").disabled = i === Qs.length-1;
+}
+$("qbody").addEventListener("change", e => { if (e.target.name === "opt") st.sel[st.cur] = +e.target.value; });
+$("qbody").addEventListener("click", e => { if (e.target.id === "hint") { st.hint[st.cur] = true; save(); render(); } });
+function go(j){ delete st.sel[st.cur]; st.cur = Math.max(0, Math.min(Qs.length-1, j)); render(); save(); $("side").classList.remove("open"); }
+function trySave(){
+  const i = st.cur, s = st.sel[i];
+  if (s == null) return true;
+  const k = Qs[i].part;
+  if (st.ans[i] == null && partCount(k) >= PARTS[k].lim) {
+    modal("Answer limit reached", `<p>You have already saved ${PARTS[k].lim} answers in Part ${k}, which is the most allowed. To answer this question, first clear the answer of another question in Part ${k}.</p>`, [{t:"OK",cls:"pri"}]);
+    return false;
+  }
+  st.ans[i] = s; delete st.sel[i]; return true;
+}
+$("bsave").onclick = () => { if (st.sel[st.cur] == null && st.ans[st.cur] == null) { modal("No option selected", "<p>Please choose an option before saving, or use Next to move on without answering.</p>", [{t:"OK",cls:"pri"}]); return; } if (!trySave()) return; st.mark[st.cur] = false; go(st.cur+1); };
+$("bsmr").onclick = () => { if (st.sel[st.cur] == null && st.ans[st.cur] == null) { modal("No option selected", "<p>Please choose an option first, or use Mark for Review &amp; Next to flag the question without an answer.</p>", [{t:"OK",cls:"pri"}]); return; } if (!trySave()) return; st.mark[st.cur] = true; go(st.cur+1); };
+$("bmr").onclick = () => { st.mark[st.cur] = true; go(st.cur+1); };
+$("bclear").onclick = () => { delete st.ans[st.cur]; delete st.sel[st.cur]; save(); render(); };
+$("bback").onclick = () => go(st.cur-1);
+$("bnext").onclick = () => go(st.cur+1);
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; go(Qs.findIndex(x => x.part === b.dataset.part)); });
+$("pal").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.q); });
+$("palbtn").onclick = () => $("side").classList.add("open");
+$("palclose").onclick = () => $("side").classList.remove("open");
+function askSubmit(){
+  delete st.sel[st.cur];
+  const rows = PK.map(k => { const c={nv:0,na:0,an:0,mr:0,am:0}, n = Qs.filter(x=>x.part===k).length; Qs.forEach((x,j)=>{ if(x.part===k) c[status(j)]++; });
+    return `<tr><td>Part ${k}</td><td>${n}</td><td>${c.an+c.am}</td><td>${c.na}</td><td>${c.mr}</td><td>${c.am}</td><td>${c.nv}</td></tr>`; }).join("");
+  modal("Submit the paper?", `<p>Time left: <b>${fmtT(st.left)}</b></p><div class="scroll"><table class="sum"><thead><tr><th>Part</th><th>Questions</th><th>Answered</th><th>Not answered</th><th>Marked for review</th><th>Answered &amp; marked</th><th>Not visited</th></tr></thead><tbody>${rows}</tbody></table></div><p>Once you submit, you cannot change your answers.</p>`,
+    [{t:"No, go back"},{t:"Yes, submit",cls:"pri",fn:()=>finish(false)}]);
+  render();
+}
+$("bsub").onclick = askSubmit; $("bsub2").onclick = askSubmit;
+
+/* scoring */
+function finish(auto){
+  clearInterval(timer); timer = null;
+  const parts = {}; let total = 0, hints = 0;
+  for (const k of PK) {
+    const P = PARTS[k]; let att=0, cor=0, wr=0, h=0, counted=0;
+    Qs.forEach((q,i) => {
+      if (q.part !== k) return;
+      if (st.hint[i]) h++;
+      if (st.ans[i] == null || counted >= P.lim) return;
+      counted++; att++; if (st.ans[i] === q.a) cor++; else wr++;
+    });
+    const marks = cor*P.pos - wr*P.neg;
+    parts[k] = {att, cor, wr, marks, max: P.lim*P.pos, hints:h};
+    total += marks; hints += h;
+  }
+  const r = {p: st.p, at: Date.now(), total, parts, hints, auto, used: DUR - st.left, ans: st.ans, hint: st.hint};
+  S.set(lkey(st.p), r);
+  const hist = S.get("csirmock.hist", []); hist.push({p:r.p, at:r.at, total, parts, hints}); S.set("csirmock.hist", hist.slice(-50));
+  S.del(akey(st.p)); st = null;
+  showResult(r);
+}
+function showResult(r){
+  if (!r) return home();
+  Qs = flat(r.p);
+  $("rtitle").textContent = `Result: Mock Paper ${r.p+1}`;
+  $("rscore").innerHTML = `${r.total}<span> / 200</span>`;
+  $("rline").textContent = `${r.auto ? "Submitted automatically when time ran out. " : ""}Time used: ${fmtT(r.used)}. Hints opened: ${r.hints}.`;
+  $("rbars").innerHTML = PK.map(k => { const x = r.parts[k], pct = Math.max(0, x.marks) / x.max * 100;
+    return `<div class="prow"><b>Part ${k}</b><div class="track"><i style="width:${pct.toFixed(1)}%"></i></div><span>${x.marks} / ${x.max}</span></div>`; }).join("");
+  $("rtab").innerHTML = `<thead><tr><th>Part</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Marks</th><th>Hints</th></tr></thead><tbody>`
+    + PK.map(k => { const x = r.parts[k]; return `<tr><td>${k}</td><td>${x.att}</td><td>${x.cor}</td><td>${x.wr}</td><td><b>${x.marks}</b></td><td>${x.hints}</td></tr>`; }).join("") + `</tbody>`;
+  $("fpart").value = ""; $("fkind").value = "";
+  curR = r; drawVerdict(); drawReview();
+  show("result");
+}
+let curR = null;
+
+/* verdict from past official cut-offs (percent of 200 marks): [JRF, Assistant Professor, PhD only] */
+const CATS = [["UR","General (UR)"],["EWS","EWS"],["OBC","OBC-NCL"],["SC","SC"],["ST","ST"],["PwD","PwD"]];
+const CUTS = [
+ {n:"June 2025", ok:true, src:"CSIR-HRDG cut-off notice", c:{UR:[51.5,46.35,38.25],EWS:[44,39.6,33],OBC:[43.75,39.375,33],SC:[37.25,33.525,27.5],ST:[35.75,32.175,25.75],PwD:[25,25,25]}},
+ {n:"Dec 2025", ok:true, src:"CSIR-HRDG cut-off notice", c:{UR:[54,48.6,39],EWS:[44,39.6,33],OBC:[44.25,39.825,33],SC:[36,32.4,25],ST:[34.25,30.825,25],PwD:[25,25,25]}},
+ {n:"June 2026", ok:false, src:"news report, not yet confirmed from an official notice", c:{UR:[66.5,59.85,50.25],EWS:[59.25,53.325,40.5],OBC:[58,52.2,42],SC:[49.5,44.55,36.5],ST:[44.75,40.275,33],PwD:[30.75,27.675,25]}}
+];
+const LV = ["JRF","Assistant Professor","PhD-only"];
+const LVLONG = ["JRF (this also covers Assistant Professor and PhD admission)","Assistant Professor and PhD admission","PhD admission only"];
+function judge(total, cat, withNew){
+  const ss = CUTS.filter(x => x.ok || withNew), pct = total / 2;
+  const rows = LV.map((_,k) => { const v = ss.map(x => x.c[cat][k]); const lo = Math.min(...v), hi = Math.max(...v);
+    return {lo, hi, st: pct >= hi ? 2 : pct >= lo ? 1 : 0}; });
+  const safe = rows.findIndex(r => r.st === 2), maybe = rows.findIndex(r => r.st >= 1);
+  let cls, head;
+  if (safe === 0) { cls = "v-ok"; head = "In the JRF range"; }
+  else if (safe > 0 && maybe < safe) { cls = "v-ok"; head = `In the ${LV[safe]} range, and borderline for ${LV[maybe]}`; }
+  else if (safe > 0) { cls = "v-ok"; head = `In the ${LV[safe]} range`; }
+  else if (maybe >= 0) { cls = "v-mid"; head = `Borderline for ${LV[maybe]}`; }
+  else { cls = "v-no"; head = "Not in the qualifying range yet"; }
+  const short = safe === 0 ? "JRF" : safe > 0 ? (safe === 1 ? "AP" : "PhD") + (maybe < safe ? " (borderline " + (maybe === 0 ? "JRF" : "AP") + ")" : "") : maybe >= 0 ? "Borderline " + ["JRF","AP","PhD"][maybe] : "Not yet";
+  return {pct, rows, safe, maybe, cls, head, short, ss};
+}
+function getCat(){ const c = S.get("csirmock.cat", "UR"); return CATS.some(x => x[0] === c) ? c : "UR"; }
+function drawVerdict(){
+  const r = curR; if (!r) return;
+  const cat = getCat(), withNew = S.get("csirmock.cutnew", true), J = judge(r.total, cat, withNew);
+  const f = x => (+x.toFixed(2)).toString();
+  const lines = J.rows.map((x,k) => {
+    const lab = x.st === 2 ? `<span class="vok">Clears</span>` : x.st === 1 ? `<span class="vmid">Borderline</span>` : `<span class="vno">Below</span>`;
+    return `<tr><td>${LV[k]}</td><td>${f(x.lo*2)} to ${f(x.hi*2)}</td><td>${f(x.lo)}% to ${f(x.hi)}%</td><td>${lab}</td></tr>`; }).join("");
+  const need = J.safe === 0 ? "" : `<p style="margin:8px 0 0">To be safe for JRF in this category, aim for at least <b style="font-size:16px">${Math.ceil(J.rows[0].hi*2)} / 200</b> on a real-exam level paper.</p>`;
+  const hintTxt = r.hints ? ` You opened ${r.hints} hint${r.hints>1?"s":""}, and the real exam has none, so your exam score could be lower.` : "";
+  $("verdict").innerHTML = `<div class="vh"><h3>Where this score stands</h3><label>Category <select id="vcat" aria-label="Reservation category">${CATS.map(c => `<option value="${c[0]}"${c[0]===cat?" selected":""}>${c[1]}</option>`).join("")}</select></label></div>`
+    + `<div class="vbox ${J.cls}"><b>${esc(J.head)}</b><br>Your score is ${r.total} / 200, which is ${f(J.pct)}%. Estimated result: ${esc(J.safe >= 0 ? LVLONG[J.safe] : J.maybe >= 0 ? "borderline, depends on the session" : "not qualifying")}.${hintTxt}${need}</div>`
+    + `<div class="scroll"><table class="vtab"><thead><tr><th>Level</th><th>Past cut-off, marks out of 200</th><th>Past cut-off, %</th><th>Your score</th></tr></thead><tbody>${lines}</tbody></table></div>`
+    + `<p class="vnote"><b>Estimate only.</b> This compares your raw score with the lowest and highest Life Sciences cut-offs of these sessions for your category: ${J.ss.map(x => esc(x.n) + (x.ok ? " (official CSIR-HRDG notice)" : " (news report, not yet confirmed officially)")).join(", ")}. "Clears" means at or above every one of them, and "Borderline" means above some but not all. NTA's real normalisation and each session's cut-off can't be reproduced, and a mock's difficulty differs from the real paper, so no mock score can guarantee JRF. Sessions before 2025 published Life Sciences cut-offs as percentiles, which can't be compared with marks, so they aren't used. Assistant Professor eligibility also needs a postgraduate degree.</p>`
+    + `<label class="vchk"><input type="checkbox" id="vnew"${withNew?" checked":""}> Include June 2026 (reported cut-offs are higher, not yet confirmed officially)</label>`;
+  $("vcat").onchange = e => { S.set("csirmock.cat", e.target.value); drawVerdict(); };
+  $("vnew").onchange = e => { S.set("csirmock.cutnew", e.target.checked); drawVerdict(); };
+}
+function drawReview(){
+  const r = curR, fp = $("fpart").value, fk = $("fkind").value;
+  const items = Qs.map((q,i) => {
+    const a = r.ans[i], kind = a == null ? "u" : a === q.a ? "c" : "w";
+    if (fp && q.part !== fp) return "";
+    if (fk === "h" ? !r.hint[i] : fk && fk !== kind) return "";
+    const tag = kind==="c" ? `<span class="tag t-c">Correct</span>` : kind==="w" ? `<span class="tag t-w">Wrong</span>` : `<span class="tag t-u">Not answered</span>`;
+    return `<div class="card rv"><div class="h"><b>Question ${q.n} · Part ${q.part}</b><span>${r.hint[i] ? "Hint opened · " : ""}${tag}</span></div><div>${q.q}</div><ol>`
+      + q.o.map((o,j) => `<li class="${j===q.a?"right":j===a?"wrong":""}"><b>${L[j]}.</b> ${o}${j===q.a?" <b>(correct answer)</b>":""}${j===a&&j!==q.a?" <b>(your answer)</b>":""}${j===a&&j===q.a?" <b>(your answer)</b>":""}</li>`).join("")
+      + `</ol><div class="ex"><b>Explanation:</b> ${q.e}<br><span class="note"><b>Hint:</b> ${q.h}</span></div></div>`;
+  }).join("");
+  $("review").innerHTML = items || `<p class="note">No questions match this filter.</p>`;
+}
+$("fpart").onchange = drawReview; $("fkind").onchange = drawReview;
+$("rhome").onclick = home;
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("side").classList.remove("open"); } });
+
+if (!PAPERS.length) { show("login"); $("lerr").textContent = "The question papers could not be loaded. Please reload the page."; }
+else { const u = USERS.find(x => x.u === ses.get("csirmock.auth")); if (u) { applyUser(u, u.photo ? ses.get("csirmock.photo") : null); menu(); } else show("login"); }
+}
+</script>
+</body>
+</html>
